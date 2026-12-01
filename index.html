@@ -1,1 +1,2509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formosa Peaks · 20 Tuyệt Tác Núi Rừng Đài Loan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --bg-alt: #edeae2;
+      --surface: #ffffff;
+      --ink: #141a17;
+      --ink-muted: #5a635e;
+      --forest: #1c2b24;
+      --forest-light: #2b3f35;
+      --gold: #b08d57;
+      --gold-soft: rgba(176, 141, 87, 0.14);
+      --border: rgba(20, 26, 23, 0.1);
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-color: var(--bg);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #d6b680);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 1.25rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.45s var(--ease-lux), padding 0.45s var(--ease-lux), backdrop-filter 0.45s ease, border-color 0.45s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 0.9rem 5vw;
+      border-bottom-color: var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.35s ease;
+    }
+
+    .navbar.scrolled .brand {
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: var(--ink-muted);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.35s var(--ease-lux);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .navbar.scrolled .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(8px);
+      transition: all 0.35s ease;
+    }
+
+    .navbar.scrolled .lang-switcher {
+      background: rgba(20, 26, 23, 0.06);
+      border-color: var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-lux);
+      letter-spacing: 0.03em;
+    }
+
+    .navbar.scrolled .lang-btn {
+      color: var(--ink-muted);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar.scrolled .lang-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 5vw 6.5vh;
+      overflow: hidden;
+      background: #101714;
+      color: #fff;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -6%;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/Yushan%28jade_mountain%29_in_the_morning.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      will-change: transform;
+      transform: scale(1.06);
+      filter: brightness(0.76) contrast(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(16, 23, 20, 0.45) 0%, rgba(16, 23, 20, 0.2) 45%, rgba(16, 23, 20, 0.88) 100%),
+        radial-gradient(circle at 20% 80%, rgba(176, 141, 87, 0.16), transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e4cfa8;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 6vw, 5.1rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
+      font-weight: 300;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid #fff;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: #fff;
+      padding: 0.95rem 1.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stats {
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 2rem;
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .stat-item .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      line-height: 1;
+      color: #e4cfa8;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Section Shared */
+    .section {
+      padding: 7.5rem 5vw;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+      max-width: 680px;
+    }
+
+    .section-subtitle {
+      color: var(--ink-muted);
+      max-width: 440px;
+      font-size: 0.96rem;
+      font-weight: 300;
+    }
+
+    /* Controls Bar (Filter + Search) */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-lux);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.58rem 1.1rem 0.58rem 2.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* Mountain Grid */
+    .peaks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .peak-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.55s var(--ease-lux), box-shadow 0.55s var(--ease-lux), border-color 0.4s ease;
+      cursor: pointer;
+    }
+
+    .peak-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -18px rgba(20, 26, 23, 0.14);
+      border-color: rgba(176, 141, 87, 0.45);
+    }
+
+    .peak-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: linear-gradient(135deg, #25362e, #141a17);
+    }
+
+    .peak-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-lux), opacity 0.5s ease;
+      display: block;
+    }
+
+    .peak-card:hover .peak-media img {
+      transform: scale(1.06);
+    }
+
+    .peak-rank-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(20, 26, 23, 0.62);
+      backdrop-filter: blur(8px);
+      color: #e4cfa8;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(228, 207, 168, 0.28);
+    }
+
+    .peak-elevation-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(20, 26, 23, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .peak-region-tag {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(246, 244, 239, 0.92);
+      color: var(--ink);
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .peak-body {
+      padding: 1.55rem 1.65rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .peak-name {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .peak-local {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 0.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .peak-desc {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      margin-bottom: 1.4rem;
+      flex: 1;
+    }
+
+    .peak-meta {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 0.5rem;
+    }
+
+    .difficulty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .diff-easy {
+      background: rgba(46, 111, 78, 0.11);
+      color: #21573b;
+    }
+
+    .diff-moderate {
+      background: rgba(176, 141, 87, 0.16);
+      color: #7c5e2d;
+    }
+
+    .diff-hard {
+      background: rgba(143, 63, 47, 0.13);
+      color: #7f3223;
+    }
+
+    .diff-dots {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .diff-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.25;
+    }
+
+    .diff-dots span.on {
+      opacity: 1;
+    }
+
+    .peak-duration {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--ink-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Preparation Section */
+    .prep-wrapper {
+      background: var(--forest);
+      color: #f6f4ef;
+      padding: 7.5rem 5vw;
+    }
+
+    .prep-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .prep-wrapper .section-title {
+      color: #ffffff;
+    }
+
+    .prep-wrapper .section-subtitle {
+      color: rgba(246, 244, 239, 0.72);
+    }
+
+    .prep-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.4s var(--ease-lux);
+    }
+
+    .tip-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(176, 141, 87, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .tip-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .tip-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .tip-text {
+      font-size: 0.9rem;
+      color: rgba(246, 244, 239, 0.75);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* Interactive Checklist */
+    .checklist-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .checklist-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: #fff;
+    }
+
+    .checklist-count {
+      font-size: 0.8rem;
+      color: #e4cfa8;
+      letter-spacing: 0.08em;
+    }
+
+    .checklist-items {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: background 0.25s ease;
+      font-size: 0.88rem;
+      color: rgba(246, 244, 239, 0.9);
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(228, 207, 168, 0.6);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .check-item.checked .check-label {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Registration Section */
+    .register-section {
+      padding: 7.5rem 5vw;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .register-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      box-shadow: 0 30px 70px -25px rgba(20, 26, 23, 0.1);
+    }
+
+    .register-aside {
+      background: var(--bg-alt);
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+
+    .register-aside h3 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .register-aside p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .perks-list {
+      list-style: none;
+      display: grid;
+      gap: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .perks-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .perks-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+    }
+
+    .concierge-note {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .register-form-wrap {
+      padding: 3.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.88rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+      transition: border-color 0.3s ease, background 0.3s ease;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .submit-btn {
+      margin-top: 0.75rem;
+      width: 100%;
+      padding: 1.05rem 2rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Sample Itinerary Preview Result */
+    .itinerary-result {
+      display: none;
+      animation: fadeUp 0.6s var(--ease-lux) forwards;
+    }
+
+    .itinerary-result.visible {
+      display: block;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: rgba(46, 111, 78, 0.12);
+      color: #21573b;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .result-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline {
+      margin: 1.5rem 0;
+      border-left: 1px solid var(--gold);
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-step strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-step p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.3s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--ink);
+    }
+
+    /* Modal for Peak Details */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 23, 20, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: none;
+      place-items: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      max-width: 720px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.35);
+      transform: translateY(16px);
+      transition: transform 0.4s var(--ease-lux);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-hero {
+      height: 270px;
+      position: relative;
+      background: var(--forest);
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 26, 23, 0.72);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      padding: 2.25rem;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .spec-val {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-lux), transform 0.85s var(--ease-lux);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .peaks-grid { grid-template-columns: repeat(2, 1fr); }
+      .prep-layout { grid-template-columns: 1fr; }
+      .register-box { grid-template-columns: 1fr; }
+      .register-aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-left: 0; padding-top: 1.5rem; grid-template-columns: repeat(3, 1fr); }
+      .peaks-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .register-aside, .register-form-wrap { padding: 2rem 1.5rem; }
+      .modal-specs { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 19L10 6l5 8 3-4 3 9H3z"/>
+        </svg>
+      </span>
+      <span class="brand-text">Formosa Peaks</span>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#peaks" data-i18n="nav_peaks">20 Đỉnh Núi</a></li>
+        <li><a href="#preparation" data-i18n="nav_prep">Chuẩn Bị</a></li>
+        <li><a href="#register" data-i18n="nav_register">Lịch Trình Mẫu</a></li>
+      </ul>
+
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="vi">VI</button>
+        <button class="lang-btn" data-lang="zh-TW">繁中</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero" id="top">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div>
+        <span class="hero-kicker" data-i18n="hero_kicker">Bách Nhạc Đài Loan · Taiwan Baiyue</span>
+        <h1 class="hero-title" data-i18n="hero_title">Chạm Tới Biển Mây Trên Nóc Nhà Đông Bắc Á</h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Khám phá 20 cung đường trekking nguyên sơ và danh giá bậc nhất Đài Loan — từ đỉnh Ngọc Sơn hùng vĩ đến những thảo nguyên trà xanh hướng biển.
+        </p>
+        <div class="hero-actions">
+          <a href="#peaks" class="btn-primary">
+            <span data-i18n="hero_cta_primary">Khám Phá 20 Đỉnh Núi</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#register" class="btn-ghost" data-i18n="hero_cta_secondary">Nhận Lịch Trình Tour</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">20</div>
+          <div class="stat-label" data-i18n="stat_1">Cung đường & đỉnh núi tuyển chọn</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3,952 m</div>
+          <div class="stat-label" data-i18n="stat_2">Độ cao cực đại Ngọc Sơn</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">286</div>
+          <div class="stat-label" data-i18n="stat_3">Đỉnh núi trên 3.000m toàn đảo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Peaks & Routes Section -->
+  <section class="section" id="peaks">
+    <div class="section-header reveal">
+      <div>
+        <span class="eyebrow" data-i18n="peaks_eyebrow">Tuyển Tập 20 Danh Sơn</span>
+        <h2 class="section-title" data-i18n="peaks_title">20 Cung Đường & Đỉnh Núi Biểu Tượng Đài Loan</h2>
+      </div>
+      <p class="section-subtitle" data-i18n="peaks_subtitle">
+        Từ Ngũ Nhạc, Tam Tiêm đến những cung đường nhập môn tuyệt đẹp — sắp xếp theo độ cao từ nóc nhà 3.952m xuống thung lũng ven biển.
+      </p>
+    </div>
+
+    <div class="controls-bar reveal">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all" id="filterAllBtn"></button>
+        <button class="filter-btn" data-filter="easy" id="filterEasyBtn"></button>
+        <button class="filter-btn" data-filter="moderate" id="filterModBtn"></button>
+        <button class="filter-btn" data-filter="hard" id="filterHardBtn"></button>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" data-i18n-placeholder="search_ph" placeholder="Tìm tên núi hoặc khu vực..." />
+      </div>
+    </div>
+
+    <div class="peaks-grid" id="peaksGrid"></div>
+  </section>
+
+  <!-- Gear & Preparation Tips Section -->
+  <section class="prep-wrapper" id="preparation">
+    <div class="prep-inner">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow" data-i18n="prep_eyebrow">Cẩm Nang An Toàn & Trang Bị</span>
+          <h2 class="section-title" data-i18n="prep_title">Mẹo Chuẩn Bị Đồ Leo Núi Cao Trên 3.000m</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="prep_subtitle">
+          Thời tiết vùng núi cao Đài Loan biến đổi nhanh chóng. Sự chuẩn bị tinh gọn và đúng chuẩn là chìa khóa cho hành trình trọn vẹn.
+        </p>
+      </div>
+
+      <div class="prep-layout">
+        <div class="tips-grid">
+          <article class="tip-card reveal">
+            <div class="tip-num">01</div>
+            <h3 class="tip-title" data-i18n="tip1_title">Quy Tắc Trang Phục 3 Lớp</h3>
+            <p class="tip-text" data-i18n="tip1_desc">
+              Lớp trong thoáng khí (len Merino hoặc sợi tổng hợp, tuyệt đối tránh cotton); lớp giữa giữ nhiệt (áo lông vũ nhẹ hoặc nỉ); lớp ngoài chống gió và chống nước chuẩn Gore-Tex vì nhiệt độ đỉnh núi lúc bình minh thường từ 0–5°C.
+            </p>
+          </article>
+
+          <article class="tip-card reveal">
+            <div class="tip-num">02</div>
+            <h3 class="tip-title" data-i18n="tip2_title">Giày Trekking & Gậy Chống</h3>
+            <p class="tip-text" data-i18n="tip2_desc">
+              Ưu tiên giày cổ cao chống thấm, đế Vibram bám đá phiến ướt và đã đi quen chân trước chuyến đi ít nhất 2 tuần. Mang đôi gậy leo núi giúp giảm 25% áp lực lên đầu gối khi xuống dốc dài.
+            </p>
+          </article>
+
+          <article class="tip-card reveal">
+            <div class="tip-num">03</div>
+            <h3 class="tip-title" data-i18n="tip3_title">Đèn Đội Đầu & Dinh Dưỡng</h3>
+            <p class="tip-text" data-i18n="tip3_desc">
+              Các cung săn bình minh thường xuất phát lúc 02:00 sáng — bắt buộc có đèn đội đầu tối thiểu 300 lumen kèm pin dự phòng. Chuẩn bị 2L nước ấm, viên điện giải và thanh năng lượng dễ tiêu.
+            </p>
+          </article>
+
+          <article class="tip-card reveal">
+            <div class="tip-num">04</div>
+            <h3 class="tip-title" data-i18n="tip4_title">Giấy Phép & Thích Nghi Độ Cao</h3>
+            <p class="tip-text" data-i18n="tip4_desc">
+              Phần lớn Bách Nhạc yêu cầu giấy phép vào vườn quốc gia & bốc thăm trạm nghỉ núi trước 1–2 tháng. Hãy ngủ một đêm tại độ cao trung bình (~2.000m) trước khi chinh phục để hạn chế sốc độ cao.
+            </p>
+          </article>
+        </div>
+
+        <aside class="checklist-card reveal">
+          <div class="checklist-header">
+            <h3 class="checklist-title" data-i18n="checklist_title">Danh Mục Hành Trang Thiết Yếu</h3>
+            <span class="checklist-count" id="checklistCount">0 / 7</span>
+          </div>
+          <ul class="checklist-items" id="checklistItems"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Itinerary Registration Form -->
+  <section class="register-section" id="register">
+    <div class="register-box reveal">
+      <div class="register-aside">
+        <div>
+          <span class="eyebrow" data-i18n="reg_eyebrow">Thiết Kế Hành Trình Riêng</span>
+          <h3 data-i18n="reg_title">Đăng Ký Nhận Lịch Trình Tour Mẫu</h3>
+          <p data-i18n="reg_desc">
+            Nhận ngay bộ hồ sơ lịch trình chi tiết từng ngày kèm bản đồ độ cao, lưu ý xin giấy phép vườn quốc gia và gợi ý trang bị theo mùa.
+          </p>
+          <ul class="perks-list">
+            <li data-i18n="perk_1">Lộ trình chi tiết theo từng chặng & thời gian di chuyển thực tế</li>
+            <li data-i18n="perk_2">Hướng dẫn quy trình bốc thăm lán núi (Paiyun, 369 Cabin, Jiaming)</li>
+            <li data-i18n="perk_3">Tư vấn thời điểm săn mây, hoa đỗ quyên và mùa tuyết đẹp nhất</li>
+          </ul>
+        </div>
+        <div class="concierge-note" data-i18n="concierge_note">
+          ✦ Cam kết tôn trọng thiên nhiên · Nguyên tắc Không Dấu Vết (Leave No Trace)
+        </div>
+      </div>
+
+      <div class="register-form-wrap">
+        <form id="itineraryForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName" data-i18n="lbl_name">Họ và Tên</label>
+              <input type="text" id="fullName" class="form-control" required data-i18n-placeholder="ph_name" placeholder="Nguyễn Minh Anh" />
+            </div>
+
+            <div class="form-group">
+              <label for="email" data-i18n="lbl_email">Địa Chỉ Email</label>
+              <input type="email" id="email" class="form-control" required data-i18n-placeholder="ph_email" placeholder="name@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="routeSelect" data-i18n="lbl_route">Cung Đường Quan Tâm (20 Đỉnh)</label>
+              <select id="routeSelect" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="expSelect" data-i18n="lbl_exp">Kinh Nghiệm Trekking</label>
+              <select id="expSelect" class="form-control"></select>
+            </div>
+
+            <div class="form-group full">
+              <label for="seasonSelect" data-i18n="lbl_season">Thời Điểm Dự Kiến</label>
+              <select id="seasonSelect" class="form-control"></select>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="submit-btn" data-i18n="btn_submit">Nhận Lịch Trình Mẫu Ngay</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="itinerary-result" id="itineraryResult">
+          <span class="result-badge" data-i18n="res_badge">✓ Đã Đăng Ký Thành Công</span>
+          <h3 class="result-title" id="resTitle"></h3>
+          <p id="resSubtitle" style="color: var(--ink-muted); font-size: 0.92rem;"></p>
+          <div class="timeline" id="resTimeline"></div>
+          <button type="button" class="btn-reset" id="resetFormBtn" data-i18n="btn_reset">Đăng ký cung đường khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Formosa Peaks · Taiwan Alpine Curated Guide</div>
+    <div data-i18n="footer_note">Leave No Trace · 無痕山林 · Bảo tồn di sản núi rừng Đài Loan</div>
+  </footer>
+
+  <!-- Peak Detail Modal -->
+  <div class="modal-backdrop" id="peakModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modalRegion"></span>
+        <h3 class="peak-name" id="modalName" style="font-size: 2rem;"></h3>
+        <div class="peak-local" id="modalLocal" style="margin-bottom: 1rem;"></div>
+
+        <div class="modal-specs">
+          <div>
+            <div class="spec-label" data-i18n="spec_elev">Độ Cao</div>
+            <div class="spec-val" id="modalElev"></div>
+          </div>
+          <div>
+            <div class="spec-label" data-i18n="spec_diff">Độ Khó</div>
+            <div class="spec-val" id="modalDiff"></div>
+          </div>
+          <div>
+            <div class="spec-label" data-i18n="spec_time">Thời Lượng</div>
+            <div class="spec-val" id="modalTime"></div>
+          </div>
+        </div>
+
+        <p id="modalDesc" style="color: var(--ink-muted); margin-bottom: 1.75rem;"></p>
+        <button type="button" class="submit-btn" id="modalSelectRoute" data-i18n="modal_cta">Chọn Cung Đường Này Để Nhận Lịch Trình</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MULTILINGUAL DICTIONARY (VI / 繁體中文 / EN)
+    // =========================================================
+    const i18n = {
+      vi: {
+        nav_peaks: "20 Đỉnh Núi",
+        nav_prep: "Chuẩn Bị",
+        nav_register: "Lịch Trình Mẫu",
+        hero_kicker: "Bách Nhạc Đài Loan · Taiwan Baiyue",
+        hero_title: "Chạm Tới Biển Mây Trên Nóc Nhà Đông Bắc Á",
+        hero_desc: "Khám phá 20 cung đường trekking nguyên sơ và danh giá bậc nhất Đài Loan — từ đỉnh Ngọc Sơn hùng vĩ đến những thảo nguyên trà xanh hướng biển.",
+        hero_cta_primary: "Khám Phá 20 Đỉnh Núi",
+        hero_cta_secondary: "Nhận Lịch Trình Tour",
+        stat_1: "Cung đường & đỉnh núi tuyển chọn",
+        stat_2: "Độ cao cực đại Ngọc Sơn",
+        stat_3: "Đỉnh núi trên 3.000m toàn đảo",
+        peaks_eyebrow: "Tuyển Tập 20 Danh Sơn",
+        peaks_title: "20 Cung Đường & Đỉnh Núi Biểu Tượng Đài Loan",
+        peaks_subtitle: "Từ Ngũ Nhạc, Tam Tiêm đến những cung đường nhập môn tuyệt đẹp — sắp xếp theo độ cao từ nóc nhà 3.952m xuống thung lũng ven biển.",
+        filter_all: "Tất Cả",
+        filter_easy: "Nhập Môn (Dễ)",
+        filter_moderate: "Trung Bình",
+        filter_hard: "Thử Thách Cao",
+        search_ph: "Tìm tên núi hoặc khu vực...",
+        no_results: "Không tìm thấy cung đường phù hợp với từ khóa của bạn.",
+        prep_eyebrow: "Cẩm Nang An Toàn & Trang Bị",
+        prep_title: "Mẹo Chuẩn Bị Đồ Leo Núi Cao Trên 3.000m",
+        prep_subtitle: "Thời tiết vùng núi cao Đài Loan biến đổi nhanh chóng. Sự chuẩn bị tinh gọn và đúng chuẩn là chìa khóa cho hành trình trọn vẹn.",
+        tip1_title: "Quy Tắc Trang Phục 3 Lớp",
+        tip1_desc: "Lớp trong thoáng khí (len Merino hoặc sợi tổng hợp, tuyệt đối tránh cotton); lớp giữa giữ nhiệt (áo lông vũ nhẹ hoặc nỉ); lớp ngoài chống gió và chống nước chuẩn Gore-Tex vì nhiệt độ đỉnh núi lúc bình minh thường từ 0–5°C.",
+        tip2_title: "Giày Trekking & Gậy Chống",
+        tip2_desc: "Ưu tiên giày cổ cao chống thấm, đế Vibram bám đá phiến ướt và đã đi quen chân trước chuyến đi ít nhất 2 tuần. Mang đôi gậy leo núi giúp giảm 25% áp lực lên đầu gối khi xuống dốc dài.",
+        tip3_title: "Đèn Đội Đầu & Dinh Dưỡng",
+        tip3_desc: "Các cung săn bình minh thường xuất phát lúc 02:00 sáng — bắt buộc có đèn đội đầu tối thiểu 300 lumen kèm pin dự phòng. Chuẩn bị 2L nước ấm, viên điện giải và thanh năng lượng dễ tiêu.",
+        tip4_title: "Giấy Phép & Thích Nghi Độ Cao",
+        tip4_desc: "Phần lớn Bách Nhạc yêu cầu giấy phép vào vườn quốc gia & bốc thăm trạm nghỉ núi trước 1–2 tháng. Hãy ngủ một đêm tại độ cao trung bình (~2.000m) trước khi chinh phục để hạn chế sốc độ cao.",
+        checklist_title: "Danh Mục Hành Trang Thiết Yếu",
+        checklist_items: [
+          "Áo khoác chống gió & chống nước (Shell)",
+          "Áo lông vũ siêu nhẹ giữ ấm ban đêm",
+          "Giày trekking cổ cao chống thấm",
+          "Đèn đội đầu (>300 lumens) + pin dự phòng",
+          "Bình giữ nhiệt & túi nước 2 lít",
+          "Bản đồ GPX ngoại tuyến & túi sưởi",
+          "Giấy phép VQG & hộ chiếu bản gốc"
+        ],
+        reg_eyebrow: "Thiết Kế Hành Trình Riêng",
+        reg_title: "Đăng Ký Nhận Lịch Trình Tour Mẫu",
+        reg_desc: "Nhận ngay bộ hồ sơ lịch trình chi tiết từng ngày kèm bản đồ độ cao, lưu ý xin giấy phép vườn quốc gia và gợi ý trang bị theo mùa.",
+        perk_1: "Lộ trình chi tiết theo từng chặng & thời gian di chuyển thực tế",
+        perk_2: "Hướng dẫn quy trình bốc thăm lán núi (Paiyun, 369 Cabin, Jiaming)",
+        perk_3: "Tư vấn thời điểm săn mây, hoa đỗ quyên và mùa tuyết đẹp nhất",
+        concierge_note: "✦ Cam kết tôn trọng thiên nhiên · Nguyên tắc Không Dấu Vết (Leave No Trace)",
+        lbl_name: "Họ và Tên",
+        ph_name: "Nguyễn Minh Anh",
+        lbl_email: "Địa Chỉ Email",
+        ph_email: "name@example.com",
+        lbl_route: "Cung Đường Quan Tâm (20 Đỉnh)",
+        lbl_exp: "Kinh Nghiệm Trekking",
+        lbl_season: "Thời Điểm Dự Kiến",
+        btn_submit: "Nhận Lịch Trình Mẫu Ngay",
+        res_badge: "✓ Đã Đăng Ký Thành Công",
+        btn_reset: "Đăng ký cung đường khác",
+        footer_note: "Leave No Trace · 無痕山林 · Bảo tồn di sản núi rừng Đài Loan",
+        spec_elev: "Độ Cao",
+        spec_diff: "Độ Khó",
+        spec_time: "Thời Lượng",
+        modal_cta: "Chọn Cung Đường Này Để Nhận Lịch Trình",
+        exp_options: ["Người mới (chưa từng lên trên 3.000m)", "Đã có kinh nghiệm trekking 1–2 ngày", "Chuyên sâu / Chinh phục nhiều đỉnh"],
+        season_options: ["Mùa Thu (Tháng 10 – 11 · Trời trong, ít mưa)", "Mùa Đông (Tháng 12 – 2 · Săn tuyết & sương muối)", "Mùa Xuân (Tháng 4 – 5 · Mùa hoa đỗ quyên núi cao)"],
+        diff_labels: { easy: "Dễ · Nhập Môn", moderate: "Trung Bình", hard: "Thử Thách Cao" },
+        res_intro: (name, email) => `Xin chào ${name}, bản xem trước lịch trình mẫu đã được tạo. Hồ sơ PDF đầy đủ cũng sẽ được gửi tới ${email}.`
+      },
+      "zh-TW": {
+        nav_peaks: "20座精選山岳",
+        nav_prep: "裝備指南",
+        nav_register: "索取行程",
+        hero_kicker: "台灣百岳巡禮 · Taiwan Baiyue",
+        hero_title: "踏上雲海之巔，仰望東北亞最高脊樑",
+        hero_desc: "精選 20 條台灣最具代表性的高山與古道健行路線——從玉山群峰、中央山脈五嶽三尖，到台北近郊與宜蘭抹茶山陵線。",
+        hero_cta_primary: "探索 20 座名峰",
+        hero_cta_secondary: "索取範例行程",
+        stat_1: "精選代表性登山路線",
+        stat_2: "玉山主峰最高海拔",
+        stat_3: "全台三千公尺以上高峰",
+        peaks_eyebrow: "二十名峰精選圖鑑",
+        peaks_title: "20 條台灣經典高山與夢幻稜線",
+        peaks_subtitle: "涵蓋五嶽、三尖、十峻與親民入門步道——依海拔由高至低排列，帶您看見台灣最壯麗的立體山海風景。",
+        filter_all: "全部路線",
+        filter_easy: "入門親民",
+        filter_moderate: "中階經典",
+        filter_hard: "高階挑戰",
+        search_ph: "搜尋山岳名稱或國家公園...",
+        no_results: "找不到符合條件的山岳路線，請嘗試其他關鍵字。",
+        prep_eyebrow: "高山安全與裝備哲學",
+        prep_title: "三千公尺以上登山裝備準備秘訣",
+        prep_subtitle: "台灣高山氣候瞬息萬變，輕量化且精準的裝備配置，是安全登頂與享受山林的關鍵。",
+        tip1_title: "洋蔥式三層穿法",
+        tip1_desc: "底層排汗衣（美麗諾羊毛或機能纖維，切忌純棉）；中層保暖（輕量羽絨或抓絨）；外層防水防風外套（Gore-Tex 等級），高山黎明氣溫常降至 0–5°C。",
+        tip2_title: "高筒登山鞋與雙杖",
+        tip2_desc: "建議穿著具備黃金大底（Vibram）與防水透氣的高筒登山鞋，出發前務必訓鞋兩週。搭配雙登山杖可減輕下坡時膝關節約 25% 的負擔。",
+        tip3_title: "頭燈照明與行動糧",
+        tip3_desc: "多數攻頂行程於凌晨 02:00 出發，務必攜帶 300 流明以上頭燈及備用電池。準備 2 公升保溫飲水、電解質與高熱量小點心。",
+        tip4_title: "入山證件與高度適應",
+        tip4_desc: "多數百岳需提前 1–2 個月申請國家公園入園證與山屋抽籤。建議前一晚先於中海拔（約 2,000 公尺）住宿適應，預防高山症。",
+        checklist_title: "高山必備裝備檢核表",
+        checklist_items: [
+          "防風防水衝鋒外套與雨褲",
+          "輕量羽絨保暖中層衣",
+          "防水高筒登山鞋與羊毛襪",
+          "頭燈（>300 流明）與備用電池",
+          "保溫瓶與 2L 飲水系統",
+          "離線 GPX 地圖與個人急救包",
+          "入園／入山許可證與身分證件"
+        ],
+        reg_eyebrow: "專屬高山規劃",
+        reg_title: "索取精選百岳範例行程",
+        reg_desc: "立即取得每日詳細行程表、海拔爬升圖、山屋申請時程提醒與季節穿搭建議。",
+        perk_1: "精確標註各路段距離、爬升高度與行進時間",
+        perk_2: "排雲山莊、369 山莊、嘉明湖山屋抽籤流程教學",
+        perk_3: "雲海大景、高山杜鵑與雪季最佳造訪月份推薦",
+        concierge_note: "✦ 敬畏山林 · 共同實踐無痕山林（Leave No Trace）",
+        lbl_name: "您的姓名",
+        ph_name: "陳思穎",
+        lbl_email: "電子信箱",
+        ph_email: "name@example.com",
+        lbl_route: "感興趣的路線（20 座）",
+        lbl_exp: "登山經驗",
+        lbl_season: "預計出發季節",
+        btn_submit: "立即索取範例行程",
+        res_badge: "✓ 已成功索取",
+        btn_reset: "選擇其他百岳路線",
+        footer_note: "Leave No Trace · 無痕山林 · 守護台灣高山自然遺產",
+        spec_elev: "海拔高度",
+        spec_diff: "路線難度",
+        spec_time: "建議天數",
+        modal_cta: "選擇此路線並索取範例行程",
+        exp_options: ["高山新手（尚未登過三千公尺）", "具備 1–2 日郊山或百岳經驗", "資深山友／多日縱走經驗"],
+        season_options: ["秋季（10–11 月 · 天氣最穩定、展望極佳）", "冬季（12–2 月 · 雪季銀白世界）", "春季（4–5 月 · 高山杜鵑花海）"],
+        diff_labels: { easy: "入門・輕鬆", moderate: "中階・經典", hard: "進階・挑戰" },
+        res_intro: (name, email) => `${name} 您好，以下為您即時生成的精選行程預覽，完整指南亦將同步寄送至 ${email}。`
+      },
+      en: {
+        nav_peaks: "20 Peaks",
+        nav_prep: "Preparation",
+        nav_register: "Sample Tour",
+        hero_kicker: "Taiwan Baiyue · High Mountain Heritage",
+        hero_title: "Above the Sea of Clouds on Formosa’s Crown",
+        hero_desc: "Explore 20 of Taiwan’s most iconic trekking routes — from Yushan’s 3,952m granite summit and Central Range glacial cirques to lush emerald ridgelines.",
+        hero_cta_primary: "Explore 20 Peaks",
+        hero_cta_secondary: "Request Sample Itinerary",
+        stat_1: "Curated mountains & trails",
+        stat_2: "Yushan summit elevation",
+        stat_3: "Peaks over 3,000m island-wide",
+        peaks_eyebrow: "Curated Alpine Anthology",
+        peaks_title: "20 Iconic Trekking Routes & Summits of Taiwan",
+        peaks_subtitle: "Spanning the Five Great Mountains, Three Sharp Peaks, and accessible alpine meadows — ranked by elevation from 3,952m down to coastal ridges.",
+        filter_all: "All Routes",
+        filter_easy: "Beginner Friendly",
+        filter_moderate: "Moderate",
+        filter_hard: "Challenging",
+        search_ph: "Search peak or national park...",
+        no_results: "No peaks match your current filter or search query.",
+        prep_eyebrow: "Alpine Readiness",
+        prep_title: "Essential Gear & Packing Tips Above 3,000m",
+        prep_subtitle: "Mountain weather shifts rapidly across Taiwan’s high ridges. Minimalist, high-performance preparation ensures comfort and safety.",
+        tip1_title: "The 3-Layer Alpine System",
+        tip1_desc: "Moisture-wicking Merino or synthetic base (never cotton), lightweight down or fleece mid-layer, and a waterproof Gore-Tex shell. Dawn summit temperatures often drop to 0–5°C.",
+        tip2_title: "Footwear & Trekking Poles",
+        tip2_desc: "Wear broken-in, waterproof high-ankle hiking boots with Vibram soles for wet slate trails. Dual trekking poles reduce knee strain by up to 25% on steep descents.",
+        tip3_title: "Headlamp & Trail Nutrition",
+        tip3_desc: "Summit pushes typically start at 02:00 AM — pack a ≥300-lumen headlamp with spare batteries, 2L of insulated water, electrolytes, and calorie-dense trail snacks.",
+        tip4_title: "Permits & Acclimatization",
+        tip4_desc: "Major Baiyue trails require national park permits and cabin lotteries 1–2 months ahead. Spending a night around 2,000m beforehand helps prevent altitude sickness.",
+        checklist_title: "Essential Packing Checklist",
+        checklist_items: [
+          "Waterproof windbreaker shell & rain pants",
+          "Packable down jacket for freezing dawns",
+          "Waterproof high-ankle boots & wool socks",
+          "Headlamp (>300 lumens) + spare batteries",
+          "2L hydration system & insulated thermos",
+          "Offline GPX maps & personal first-aid kit",
+          "Original passport & national park permits"
+        ],
+        reg_eyebrow: "Bespoke Trail Dossier",
+        reg_title: "Receive a Curated Sample Itinerary",
+        reg_desc: "Access a day-by-day trekking plan complete with elevation profiles, permit lottery timelines, and seasonal packing guidance.",
+        perk_1: "Day-by-day trail distances, elevation gain, and realistic pacing",
+        perk_2: "Step-by-step guide for Paiyun, 369, and Jiaming Cabin permits",
+        perk_3: "Best windows for sea of clouds, alpine rhododendrons, and snow",
+        concierge_note: "✦ Committed to Leave No Trace alpine preservation",
+        lbl_name: "Full Name",
+        ph_name: "Alex Morgan",
+        lbl_email: "Email Address",
+        ph_email: "name@example.com",
+        lbl_route: "Preferred Route (20 Peaks)",
+        lbl_exp: "Trekking Experience",
+        lbl_season: "Target Season",
+        btn_submit: "Get Sample Itinerary",
+        res_badge: "✓ Itinerary Ready",
+        btn_reset: "Explore Another Route",
+        footer_note: "Leave No Trace · 無痕山林 · Preserving Taiwan’s Alpine Heritage",
+        spec_elev: "Elevation",
+        spec_diff: "Difficulty",
+        spec_time: "Duration",
+        modal_cta: "Select This Route for Sample Itinerary",
+        exp_options: ["First 3,000m+ alpine trek", "Intermediate (1–2 day hikes completed)", "Experienced multi-day mountaineer"],
+        season_options: ["Autumn (Oct–Nov · Crisp skies & golden grass)", "Winter (Dec–Feb · Snow-dusted ridges)", "Spring (Apr–May · Alpine rhododendron bloom)"],
+        diff_labels: { easy: "Easy · Entry", moderate: "Moderate", hard: "Challenging" },
+        res_intro: (name, email) => `Hello ${name}, here is your tailored route preview. The complete PDF dossier will also be dispatched to ${email}.`
+      }
+    };
+
+    // =========================================================
+    // 2. 20 ICONIC TAIWAN MOUNTAINS & TREKKING ROUTES
+    // =========================================================
+    const peaksData = [
+      {
+        id: "yushan-main",
+        elevation: "3,952 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Yushan%28jade_mountain%29_in_the_morning.jpg",
+        region: { vi: "VQG Ngọc Sơn", "zh-TW": "玉山國家公園", en: "Yushan National Park" },
+        name: { vi: "Đỉnh Chính Ngọc Sơn", "zh-TW": "玉山主峰", en: "Yushan Main Peak" },
+        localName: "Jade Mountain · 玉山主峰",
+        duration: { vi: "2 Ngày · 21.8 km", "zh-TW": "2天1夜 · 21.8 km", en: "2 Days · 21.8 km" },
+        desc: {
+          vi: "Ngọn núi cao nhất Đài Loan và Đông Bắc Á. Đường mòn từ Tataka lên sơn trang Bài Vân uốn lượn qua rừng vân sam trước đoạn leo đá phiến đón bình minh.",
+          "zh-TW": "台灣與東北亞最高峰。自塔塔加經排雲山莊，最後經碎石風口鐵鍊登頂，迎接震撼雲海日出。",
+          en: "Taiwan’s highest summit and Northeast Asia’s crown. The trail rises from Tataka to Paiyun Lodge before a pre-dawn rocky scramble to the 3,952m summit."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Cổng Tataka (2.610m) → Đài quan sát Mạnh Lộc → Sơn trang Bài Vân (3.402m)." },
+            { day: "Ngày 2", detail: "02:30 leo đỉnh Ngọc Sơn (3.952m) đón bình minh → Trở về Tataka." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "塔塔加登山口 (2,610m) → 孟祿亭 → 排雲山莊 (3,402m)。" },
+            { day: "Day 2", detail: "02:30 攻頂玉山主峰看日出 (3,952m) → 返回塔塔加。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Tataka Trailhead (2,610m) → Menglu Pavilion → Paiyun Lodge (3,402m)." },
+            { day: "Day 2", detail: "02:30 AM summit push to Yushan Main Peak (3,952m) → Descend to Tataka." }
+          ]
+        }
+      },
+      {
+        id: "xueshan",
+        elevation: "3,886 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Xueshan_Summit.jpg",
+        region: { vi: "VQG Tuyết Bá", "zh-TW": "雪霸國家公園", en: "Shei-Pa National Park" },
+        name: { vi: "Tuyết Sơn (Chủ – Đông Phong)", "zh-TW": "雪山主東峰", en: "Xueshan Main & East Peaks" },
+        localName: "Snow Mountain · 雪山主峰",
+        duration: { vi: "2–3 Ngày · 21.8 km", "zh-TW": "2–3天 · 21.8 km", en: "2–3 Days · 21.8 km" },
+        desc: {
+          vi: "Đỉnh cao thứ hai Đài Loan, nổi danh với Rừng Đen lãnh sam cổ thụ lớn nhất đảo và vòng cung băng hà số 1 kỳ vĩ từ Kỷ Băng Hà.",
+          "zh-TW": "台灣第二高峰，途經壯闊哭坡、全台最大冷杉黑森林與冰河遺跡一號圈谷，四季景致絕美。",
+          en: "Taiwan’s second-highest peak, celebrated for its mystical Black Forest of ancient firs and the sweeping Glacial Cirque No. 1."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Nông trường Vũ Lăng → Lán Thất Ca → Đỉnh Đông Tuyết Sơn → Lán 369." },
+            { day: "Ngày 2", detail: "Xuyên Rừng Đen → Vòng cung băng hà → Đỉnh Tuyết Sơn (3.886m) → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "武陵農場 → 七卡山莊 → 雪山東峰 (3,201m) → 三六九山莊。" },
+            { day: "Day 2", detail: "穿越冷杉黑森林 → 冰河圈谷 → 登頂雪山主峰 (3,886m) → 返程。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Wuling Trailhead → Qika Cabin → Xueshan East Peak (3,201m) → 369 Cabin." },
+            { day: "Day 2", detail: "Black Forest → Glacial Cirque → Xueshan Main Peak (3,886m) → Descend." }
+          ]
+        }
+      },
+      {
+        id: "yushan-east",
+        elevation: "3,869 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/f8/%E5%BC%B5%E5%85%83%E6%A4%8D%E6%94%80%E7%99%BB%E7%8E%89%E5%B1%B1%E6%9D%B1%E5%B3%B0%E7%B5%95%E5%A3%81.jpg",
+        region: { vi: "VQG Ngọc Sơn", "zh-TW": "玉山國家公園", en: "Yushan National Park" },
+        name: { vi: "Ngọc Sơn Đông Phong", "zh-TW": "玉山東峰", en: "Yushan East Peak" },
+        localName: "Top of the Ten Steep Peaks · 十峻之首",
+        duration: { vi: "2–3 Ngày · 24.5 km", "zh-TW": "2–3天 · 24.5 km", en: "2–3 Days · 24.5 km" },
+        desc: {
+          vi: "Đứng đầu 'Thập Tuấn' (10 đỉnh dốc dựng đứng nhất Đài Loan). Những vách đá granite gần như thẳng đứng đòi hỏi kỹ năng đu dây sắt thuần thục.",
+          "zh-TW": "台灣「十峻之首」暨百岳排名第三高峰，三面斷崖絕壁需拉鐵鍊垂直攀爬，震撼度無與倫比。",
+          en: "Crowned #1 of Taiwan’s Ten Steep Peaks. Its sheer, vertical granite cliffs and exposed iron-chain scrambles make it an unforgettable alpine triumph."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Tataka → Sơn trang Bài Vân (3.402m) nghỉ ngơi tích trữ thể lực." },
+            { day: "Ngày 2", detail: "Chạm đỉnh Chính Ngọc Sơn → Băng sống đá Phượng Vĩ → Đỉnh Đông Ngọc Sơn (3.869m)." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "塔塔加 → 排雲山莊入住適應。" },
+            { day: "Day 2", detail: "玉山主峰 → 鳳尾岩陡下再垂直攀登玉山東峰 (3,869m) → 下山。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Tataka Trailhead → Paiyun Lodge acclimatization overnight." },
+            { day: "Day 2", detail: "Traverse Yushan Main Peak → Phoenix Tail Ridge → Yushan East Peak (3,869m)." }
+          ]
+        }
+      },
+      {
+        id: "yushan-north",
+        elevation: "3,858 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Yu-Shan_National_Park%28WDPA-9030%29-PeterWen-6.jpg",
+        region: { vi: "VQG Ngọc Sơn", "zh-TW": "玉山國家公園", en: "Yushan National Park" },
+        name: { vi: "Ngọc Sơn Bắc Phong", "zh-TW": "玉山北峰", en: "Yushan North Peak" },
+        localName: "Highest Weather Station · 玉山氣象站",
+        duration: { vi: "2–3 Ngày · 26 km", "zh-TW": "2–3天 · 26 km", en: "2–3 Days · 26 km" },
+        desc: {
+          vi: "Nơi tọa lạc của Trạm Khí Tượng cao nhất Đông Bắc Á — góc nhìn trực diện kinh điển nhất ngắm toàn bộ sườn Bắc hùng vĩ của Đỉnh Chính Ngọc Sơn.",
+          "zh-TW": "東北亞最高氣象站所在地，亦是拍攝玉山主峰北壁與日出雲海（新台幣千元鈔背面構圖）的最佳角度。",
+          en: "Home to Northeast Asia’s highest weather station, offering the iconic postcard panorama of Yushan Main Peak’s towering north face."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Tataka → Nghỉ đêm tại Sơn trang Bài Vân." },
+            { day: "Ngày 2", detail: "Ngã ba Chủ-Bắc Phong → Trạm Khí Tượng Ngọc Sơn (3.858m) → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "塔塔加 → 排雲山莊住宿。" },
+            { day: "Day 2", detail: "主北岔路口碎石坡 → 玉山北峰氣象站 (3,858m) → 返程。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Tataka Trailhead → Overnight at Paiyun Lodge." },
+            { day: "Day 2", detail: "Main-North scree saddle → Yushan Weather Station summit (3,858m) → Return." }
+          ]
+        }
+      },
+      {
+        id: "xiuguluan",
+        elevation: "3,825 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/24/Siougulan.JPG",
+        region: { vi: "VQG Ngọc Sơn", "zh-TW": "玉山國家公園", en: "Yushan National Park" },
+        name: { vi: "Tú Cô Loan Sơn", "zh-TW": "秀姑巒山", en: "Mt. Xiuguluan" },
+        localName: "Central Range Crown · 中央山脈最高峰",
+        duration: { vi: "4–5 Ngày · 52 km", "zh-TW": "4–5天 · 52 km", en: "4–5 Days · 52 km" },
+        desc: {
+          vi: "Đỉnh cao nhất của toàn bộ dãy núi Trung Ương và đứng đầu trong Ngũ Nhạc Đài Loan. Hành trình đi qua thảo nguyên Bát Thông Quan lịch sử.",
+          "zh-TW": "中央山脈第一高峰、台灣五嶽之一。行經歷史悠久的八通關草原與白木林奇景，山勢恢弘大氣。",
+          en: "The highest summit of the entire Central Mountain Range and one of Taiwan’s Five Great Mountains, reached via the historic Batongguan grasslands."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1–2", detail: "Đông Bộ → Thác Vân Long → Thảo nguyên Bát Thông Quan → Lán Bạch Dương." },
+            { day: "Ngày 3–4", detail: "Đỉnh Đại Thủy Quật & Tú Cô Loan (3.825m) → Trở về theo cung cổ đạo." }
+          ],
+          "zh-TW": [
+            { day: "Day 1–2", detail: "東埔登山口 → 雲龍瀑布 → 八通關草原 → 白洋金礦山屋。" },
+            { day: "Day 3–4", detail: "登頂大水窟山與秀姑巒山 (3,825m) → 沿古道下撤返程。" }
+          ],
+          en: [
+            { day: "Day 1–2", detail: "Dongpu Trailhead → Yunlong Waterfall → Batongguan → Baiyang Cabin." },
+            { day: "Day 3–4", detail: "Mt. Dashuiku & Mt. Xiuguluan summit (3,825m) → Return via historic trail." }
+          ]
+        }
+      },
+      {
+        id: "nanhu",
+        elevation: "3,742 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/NanhuMountain_02.jpg",
+        region: { vi: "VQG Thái Lỗ Các", "zh-TW": "太魯閣國家公園", en: "Taroko National Park" },
+        name: { vi: "Nam Hồ Đại Sơn", "zh-TW": "南湖大山", en: "Nanhu Mountain" },
+        localName: "Emperor of the Central Range · 南湖大山",
+        duration: { vi: "4 Ngày · 45 km", "zh-TW": "4天3夜 · 45 km", en: "4 Days · 45 km" },
+        desc: {
+          vi: "Được mệnh danh là 'Đế Vương chi sơn'. Băng qua sống núi Ngũ Nham Phong hiểm trở để bước vào thung lũng băng hà Thượng – Hạ Nam Hồ siêu thực.",
+          "zh-TW": "台灣五嶽之「帝王之山」。越過險峻壯觀的五岩峰瘦稜後，冰河雕刻而成的南湖圈谷如世外桃源。",
+          en: "Revered as the 'Emperor of Peaks'. Crossing the exposed Five Rock Peaks ridge unveils the ethereal Nanhu Glacial Valley."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Tư Nguyên Á Khẩu → Rừng thông 710 → Lán Vân Lăng." },
+            { day: "Ngày 2", detail: "Ngũ Nham Phong → Thung lũng & Sơn trang Nam Hồ." },
+            { day: "Ngày 3–4", detail: "Bình minh đỉnh Nam Hồ (3.742m) & đỉnh Đông → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "思源埡口 → 710林道 → 雲稜山莊。" },
+            { day: "Day 2", detail: "審馬陣山 → 五岩峰 → 南湖圈谷山屋。" },
+            { day: "Day 3–4", detail: "登頂南湖大山 (3,742m) 與東峰 → 返程下山。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Siyuan Yakou → 710 Forest Road → Yunleng Cabin." },
+            { day: "Day 2", detail: "Mt. Shenmazhen → Five Rock Peaks → Nanhu Cirque Hut." },
+            { day: "Day 3–4", detail: "Summit Nanhu Mountain (3,742m) & East Peak → Return." }
+          ]
+        }
+      },
+      {
+        id: "zhongyangjian",
+        elevation: "3,705 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/c/c5/%E5%8F%B0%E7%81%A3%E7%AC%AC%E4%B8%80%E5%B0%96_%E4%B8%AD%E5%A4%AE%E5%B0%96%E5%B1%B1.jpg",
+        region: { vi: "VQG Thái Lỗ Các", "zh-TW": "太魯閣國家公園", en: "Taroko National Park" },
+        name: { vi: "Trung Ương Tiêm Sơn", "zh-TW": "中央尖山", en: "Zhongyangjian Mountain" },
+        localName: "First of Three Sharp Peaks · 台灣第一尖",
+        duration: { vi: "4–5 Ngày · 50 km", "zh-TW": "4–5天 · 50 km", en: "4–5 Days · 50 km" },
+        desc: {
+          vi: "Đứng đầu 'Tam Tiêm' với dáng chóp kim tự tháp nhọn hoắt kiêu hãnh. Hành trình lội suối ngược dòng Trung Ương Tiêm Khê và leo dốc đá vụn dài 1.300m.",
+          "zh-TW": "台灣「三尖之首」，金字塔般的銳利山容震撼人心。沿中央尖溪溯溪上攀千米碎石坡，極具挑戰性。",
+          en: "Foremost of Taiwan’s Three Sharp Peaks, famed for its razor-like pyramid profile, river-tracing approach, and punishing 1,300m scree ascent."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1–2", detail: "Tư Nguyên → Lán Nam Hồ Khê → Trại Trung Ương Tiêm Khê (2.400m)." },
+            { day: "Ngày 3–4", detail: "Đá vụn lên yên ngựa → Đỉnh Trung Ương Tiêm (3.705m) → Lội suối về." }
+          ],
+          "zh-TW": [
+            { day: "Day 1–2", detail: "思源埡口 → 南湖溪山屋 → 中央尖溪山屋。" },
+            { day: "Day 3–4", detail: "死亡稜線下碎石坡 → 登頂中央尖山 (3,705m) → 原路返程。" }
+          ],
+          en: [
+            { day: "Day 1–2", detail: "Siyuan Yakou → Nanhu Creek → Zhongyangjian Creek Camp." },
+            { day: "Day 3–4", detail: "Steep scree saddle → Zhongyangjian Summit (3,705m) → Return." }
+          ]
+        }
+      },
+      {
+        id: "guanshan",
+        elevation: "3,668 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/5/52/Summit_of_Guan_Mountain.jpg",
+        region: { vi: "Cao Hùng · Đài Đông", "zh-TW": "玉山國家公園南緣", en: "Southern Central Range" },
+        name: { vi: "Quan Sơn (Nam Đài Bá Vương)", "zh-TW": "關山", en: "Mt. Guanshan" },
+        localName: "King of Southern Taiwan · 南台首嶽",
+        duration: { vi: "2–3 Ngày · 18 km", "zh-TW": "2–3天 · 18 km", en: "2–3 Days · 18 km" },
+        desc: {
+          vi: "Ngọn núi cao nhất miền Nam dãy Trung Ương với dáng hình kim tự tháp cân xứng uy nghiêm, tách biệt bên vách sạt lở Quan Sơn Đại Băng Bích.",
+          "zh-TW": "中央山脈南段最高峰，有「南台首嶽」之稱。頂峰尖銳獨立，可俯瞰壯觀的關山大崩壁與雲海。",
+          en: "Crowned 'King of Southern Peaks', Mt. Guanshan rises as a striking pyramid above the colossal Guanshan Landslide Cliff along the Southern Cross-Island Highway."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Cổng Khố Cáp Ni → Trại Căn cứ 3026 (3.026m)." },
+            { day: "Ngày 2", detail: "Leo sống núi dốc đứng → Đỉnh Quan Sơn (3.668m) → Xuống Nam Hoành." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "進涇橋登山口 → 庫哈諾辛山屋 (3,026m)。" },
+            { day: "Day 2", detail: "陡上箭竹稜線 → 登頂關山 (3,668m) → 原路下撤。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Jinjing Bridge Trailhead → Kuhanoxin Cabin (3,026m)." },
+            { day: "Day 2", detail: "Steep bamboo ridge ascent → Guanshan Summit (3,668m) → Descend." }
+          ]
+        }
+      },
+      {
+        id: "qilai-north",
+        elevation: "3,607 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/MountainChiLai.jpg",
+        region: { vi: "VQG Thái Lỗ Các", "zh-TW": "太魯閣國家公園", en: "Taroko National Park" },
+        name: { vi: "Kỳ Lai Bắc Phong", "zh-TW": "奇萊北峰", en: "Qilai North Peak" },
+        localName: "The Ten Peaks Jewel · 黑色奇萊",
+        duration: { vi: "3 Ngày · 24 km", "zh-TW": "3天2夜 · 24 km", en: "3 Days · 24 km" },
+        desc: {
+          vi: "Nổi tiếng với biệt danh 'Hắc Sắc Kỳ Lai' bởi vách đá phiến sẫm màu đầy uy nghiêm, tương phản tuyệt đẹp với triền cỏ trúc vàng óng.",
+          "zh-TW": "名列十峻之一，以險峻的黑色板岩峭壁與大片黃金箭竹草坡聞名，日落時分宛如金色草原。",
+          en: "Famed for dramatic black slate cliffs contrasting against golden alpine bamboo meadows. One of Taiwan’s revered Ten Steep Peaks."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Tùng Tuyết Lâu → Đầm Hắc Thủy → Sơn trang Thành Công (2.879m)." },
+            { day: "Ngày 2–3", detail: "Sống núi Kỳ Lai → Đỉnh Kỳ Lai Bắc Phong (3.607m) → Quay về." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "合歡山滑雪山莊 → 黑水塘山屋 → 成功山屋 (2,879m)。" },
+            { day: "Day 2–3", detail: "奇萊稜線山屋 → 登頂奇萊北峰 (3,607m) → 原路返回。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Songsyue Trailhead → Black Pond → Chenggong Cabin (2,879m)." },
+            { day: "Day 2–3", detail: "Qilai Ridge Hut → Qilai North Peak (3,607m) → Return." }
+          ]
+        }
+      },
+      {
+        id: "jiaming",
+        elevation: "3,603 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/5/57/%E5%98%89%E6%98%8E%E6%B9%96%E5%91%A8%E9%81%AD%E5%B1%B1%E6%99%AF-%E7%8E%89%E5%B1%B1%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92.jpg",
+        region: { vi: "Đài Đông · Nam Ngọc Sơn", "zh-TW": "臺東・關山林道", en: "Taitung · Central Range" },
+        name: { vi: "Hồ Gia Minh & Hướng Dương Sơn", "zh-TW": "嘉明湖・向陽山", en: "Jiaming Lake & Mt. Xiangyang" },
+        localName: "Angel's Teardrop · 天使的眼淚 (Hồ 3.310m)",
+        duration: { vi: "3 Ngày · 26 km", "zh-TW": "3天2夜 · 26 km", en: "3 Days · 26 km" },
+        desc: {
+          vi: "Hồ băng cao nguyên xanh ngọc bích ở độ cao 3.310m, được ví như 'Giọt nước mắt thiên sứ', kết hợp chinh phục Hướng Dương Sơn và Tam Xoa Sơn.",
+          "zh-TW": "海拔 3,310 公尺的高山冰河堰塞湖，湛藍湖水被譽為「天使的眼淚」，沿途順登向陽山與三叉山兩座百岳。",
+          en: "The sapphire 'Angel's Teardrop' glacial lake at 3,310m, linked by a breathtaking alpine ridge across Mt. Xiangyang (3,603m) and Mt. Sancha."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Rừng Hướng Dương (2.320m) → Sơn trang Hướng Dương (2.880m)." },
+            { day: "Ngày 2–3", detail: "Đỉnh Hướng Dương (3.603m) → Hồ Gia Minh (3.310m) → Hạ sơn về Trì Thượng." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "向陽森林遊樂區 → 向陽山屋 (2,880m)。" },
+            { day: "Day 2–3", detail: "向陽山 (3,603m) → 嘉明湖畔看天使的眼淚 → 下山返抵池上。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Xiangyang Forest Trailhead → Xiangyang Cabin (2,880m)." },
+            { day: "Day 2–3", detail: "Mt. Xiangyang (3,603m) → Jiaming Lake (3,310m) → Descend to Chishang." }
+          ]
+        }
+      },
+      {
+        id: "pintian",
+        elevation: "3,524 m",
+        level: "hard",
+        dots: 3,
+        image: "https://upload.wikimedia.org/wikipedia/commons/7/77/PintienMountain.jpg",
+        region: { vi: "VQG Tuyết Bá", "zh-TW": "雪霸國家公園", en: "Shei-Pa National Park" },
+        name: { vi: "Phẩm Điền Sơn (Tứ Tú Vũ Lăng)", "zh-TW": "品田山・武陵四秀", en: "Mt. Pintian (Wuling Four)" },
+        localName: "Tallest of Wuling Four · 武陵四秀之首",
+        duration: { vi: "3 Ngày · 24 km", "zh-TW": "3天2夜 · 24 km", en: "3 Days · 24 km" },
+        desc: {
+          vi: "Đỉnh cao nhất trong 'Vũ Lăng Tứ Tú' và là cửa ngõ tiến vào Thánh Lăng Tuyến huyền thoại, nổi bật với những nếp uốn địa chất kỳ vĩ trên vách đá.",
+          "zh-TW": "「武陵四秀」最高峰，亦是聖稜線的入口門戶，以壯觀的品田山岩層皺摺與驚險斷崖地形聞名。",
+          en: "Highest of the Wuling Quadruple Peaks and gateway to the Holy Ridge, celebrated for its dramatic folded rock strata and sweeping canyon views."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Nông trường Vũ Lăng → Trì Hữu Sơn → Lán Tân Đạt (3.175m)." },
+            { day: "Ngày 2–3", detail: "Vượt vách chữ V → Đỉnh Phẩm Điền Sơn (3.524m) → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "武陵山莊 → 池有山 → 新達山屋 (3,175m)。" },
+            { day: "Day 2–3", detail: "品田山前峰與 V 型斷崖 → 登頂品田山 (3,524m) → 原路返程。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Wuling Lodge → Mt. Chiyou → Xinda Cabin (3,175m)." },
+            { day: "Day 2–3", detail: "V-shaped cliff scramble → Mt. Pintian (3,524m) → Return." }
+          ]
+        }
+      },
+      {
+        id: "dabajian",
+        elevation: "3,492 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/fa/DabajianMountain.jpg",
+        region: { vi: "VQG Tuyết Bá", "zh-TW": "雪霸國家公園", en: "Shei-Pa National Park" },
+        name: { vi: "Đại Bá Tiêm Sơn", "zh-TW": "大霸尖山", en: "Dabajian Mountain" },
+        localName: "Sacred Century Peak · 世紀奇峰",
+        duration: { vi: "3 Ngày · 56 km", "zh-TW": "3天2夜 · 56 km", en: "3 Days · 56 km" },
+        desc: {
+          vi: "Khối đá sa thạch hình thùng khổng lồ dựng đứng giữa biển mây, được tôn kính là ngọn núi thiêng của người Thái Nhã & Tái Hạ (in trên tờ 500 TWD).",
+          "zh-TW": "有「世紀奇峰」美譽，如巨大酒桶般的垂直岩體令人屏息，為泰雅族與賽夏族的聖山（新台幣五百元背面圖案）。",
+          en: "The 'Century Peak' — an iconic cylindrical sandstone monolith revered as sacred by the Atayal and Saisiyat peoples (featured on Taiwan’s 500 NTD bill)."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Quán Vụ → Lâm đạo Đại Lộc 19 km → Sơn trang Cửu Cửu (2.699m)." },
+            { day: "Ngày 2–3", detail: "Chạm chân vách Đại Bá (3.492m) & đỉnh Tiểu Bá → Trở về Quán Vụ." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "觀霧 → 大鹿林道東線 19K → 馬達拉溪登山口 → 九九山莊。" },
+            { day: "Day 2–3", detail: "中霸坪遠眺 → 霸基仰望大霸尖山 (3,492m) 與小霸尖山 → 返程。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Guanwu → Dalu Forest Road 19km → Jiujiu Cabin (2,699m)." },
+            { day: "Day 2–3", detail: "Middle Ba Terrace → Dabajian Base (3,492m) & Xiaobajian → Return." }
+          ]
+        }
+      },
+      {
+        id: "hehuan-north",
+        elevation: "3,422 m",
+        level: "easy",
+        dots: 1,
+        image: "https://upload.wikimedia.org/wikipedia/commons/3/31/Hehuanshan.jpg",
+        region: { vi: "Nam Đầu · Hoa Liên", "zh-TW": "南投・花蓮交界", en: "Nantou · Taroko" },
+        name: { vi: "Hợp Hoan Bắc Phong", "zh-TW": "合歡山北峰", en: "Hehuanshan North Peak" },
+        localName: "Hehuan North · 合歡北峰",
+        duration: { vi: "1 Ngày · 4.6 km", "zh-TW": "單日往返 · 4.6 km", en: "1 Day · 4.6 km" },
+        desc: {
+          vi: "Đỉnh cao nhất cụm Hợp Hoan Sơn và là cung Bách Nhạc nhập môn được yêu thích nhất. Tháng 5 rực rỡ sắc hoa đỗ quyên phủ kín sườn đồi.",
+          "zh-TW": "合歡群峰最高峰，最受歡迎的入門百岳路線。步道視野遼闊，五月高山杜鵑盛開如毯，日落與銀河景色絕佳。",
+          en: "Highest of the Hehuan peaks and a favorite introductory Baiyue. Sweeping grassy ridges burst into crimson rhododendron blooms every May."
+        },
+        itinerary: {
+          vi: [
+            { day: "Buổi Sáng", detail: "Tiểu Phong Khẩu (2.975m) → Sườn cỏ trúc → Trạm phản xạ biểu tượng." },
+            { day: "Buổi Trưa", detail: "Đỉnh Hợp Hoan Bắc Phong (3.422m) → Thưởng trà ngắm biển mây → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "上午", detail: "小風口登山口 (2,975m) → 箭竹草原 → 經典反射板地標。" },
+            { day: "中午", detail: "登頂合歡北峰 (3,422m) → 遠眺雪山與中央山脈 → 輕鬆返程。" }
+          ],
+          en: [
+            { day: "Morning", detail: "Xiaofengkou Trailhead (2,975m) → Alpine meadows → Iconic Reflector Board." },
+            { day: "Midday", detail: "Summit Hehuan North Peak (3,422m) → Cloud sea views → Descend." }
+          ]
+        }
+      },
+      {
+        id: "hehuan-main",
+        elevation: "3,417 m",
+        level: "easy",
+        dots: 1,
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/bc/%E5%90%88%E6%AD%A1%E5%B1%B1%E4%B8%BB%E5%B3%B0%E4%BF%AF%E8%A6%96_-_panoramio.jpg",
+        region: { vi: "Nam Đầu · Thái Lỗ Các", "zh-TW": "南投・太魯閣國家公園", en: "Nantou · Taroko" },
+        name: { vi: "Hợp Hoan Chủ Phong", "zh-TW": "合歡山主峰", en: "Hehuanshan Main Peak" },
+        localName: "Sunset Crown · 合歡主峰",
+        duration: { vi: "0.5 Ngày · 3.6 km", "zh-TW": "半日健行 · 3.6 km", en: "Half Day · 3.6 km" },
+        desc: {
+          vi: "Tọa độ ngắm hoàng hôn và biển mây 360 độ đẹp bậc nhất Đài Loan với đường mòn rộng rãi, độ dốc êm ái phù hợp cho mọi lứa tuổi.",
+          "zh-TW": "步道平緩好走，擁有 360 度無遮蔽視野，是觀賞雲海夕陽與冬季雪景、夏季銀河的夢幻山頭。",
+          en: "An effortless, panoramic walk offering 360-degree vistas of Taiwan’s central ridges — renowned as the premier spot for alpine sunsets and stargazing."
+        },
+        itinerary: {
+          vi: [
+            { day: "Buổi Chiều", detail: "Đèo Võ Lĩnh (Wuling) → Đường mòn xi măng uốn lượn → Đỉnh Hợp Hoan Chủ Phong (3.417m) ngắm hoàng hôn." }
+          ],
+          "zh-TW": [
+            { day: "午後", detail: "武嶺附近登山口 → 沿寬敞步道緩步上行 → 登頂合歡主峰 (3,417m) 賞日落。" }
+          ],
+          en: [
+            { day: "Afternoon", detail: "Wuling Pass trailhead → Gentle paved ridge walk → Sunset at Hehuan Main Peak (3,417m)." }
+          ]
+        }
+      },
+      {
+        id: "chiyou",
+        elevation: "3,303 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/c/cb/ChiYouMountain.jpg",
+        region: { vi: "VQG Tuyết Bá", "zh-TW": "雪霸國家公園", en: "Shei-Pa National Park" },
+        name: { vi: "Trì Hữu Sơn (Cây Tùng Danh Tiếng)", "zh-TW": "池有山", en: "Mt. Chiyou" },
+        localName: "Pine of Chiyou · 池有山名樹",
+        duration: { vi: "2 Ngày · 16 km", "zh-TW": "2天1夜 · 16 km", en: "2 Days · 16 km" },
+        desc: {
+          vi: "Thuộc bộ Tứ Tú Vũ Lăng, nổi bật với cây thiết sam trăm tuổi vươn mình bên bờ vực đá cuội trắng trước khung cảnh Thánh Lăng Tuyến huyền thoại.",
+          "zh-TW": "武陵四秀之一，因山嶺間散落多處高山池塘而得名。山頂旁的「池有名樹」鐵杉與背後聖稜線構成絕美畫面。",
+          en: "Part of the Wuling Quadruple Peaks, famed for its boulder fields and the ancient twisted hemlock ('Chiyou Famous Tree') framing the Holy Ridge."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Nông trường Vũ Lăng → Rừng thông 3.5K → Ngã ba Thạch Bộc → Đỉnh Trì Hữu (3.303m)." },
+            { day: "Ngày 2", detail: "Chụp ảnh cây Tùng Trì Hữu lúc bình minh → Quay về Vũ Lăng." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "武陵山莊 → 池有山登山口 → 陡上石瀑 → 登頂池有山 (3,303m)。" },
+            { day: "Day 2", detail: "新達山屋晨拍池有名樹 → 下撤返抵武陵農場。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Wuling Trailhead → Steep pine forest → Stone waterfall → Mt. Chiyou (3,303m)." },
+            { day: "Day 2", detail: "Sunrise by the Famous Pine at Xinda Cabin → Return to Wuling." }
+          ]
+        }
+      },
+      {
+        id: "shimen",
+        elevation: "3,237 m",
+        level: "easy",
+        dots: 1,
+        image: "https://upload.wikimedia.org/wikipedia/commons/1/15/Mt_Shihmen.JPG",
+        region: { vi: "Hoa Liên · Thái Lỗ Các", "zh-TW": "花蓮・太魯閣國家公園", en: "Hualien · Taroko" },
+        name: { vi: "Thạch Môn Sơn", "zh-TW": "石門山", en: "Mt. Shimen" },
+        localName: "Easiest Baiyue · 最親民百岳",
+        duration: { vi: "1–2 Giờ · 1.5 km", "zh-TW": "1–2小時 · 1.5 km", en: "1–2 Hrs · 1.5 km" },
+        desc: {
+          vi: "Đỉnh Bách Nhạc dễ chinh phục nhất toàn Đài Loan — chỉ mất 30 phút đi bộ từ tuyến đường bộ cao nhất đảo để thu trọn tầm nhìn dãy Kỳ Lai hùng vĩ.",
+          "zh-TW": "全台灣最平易近人的百岳！由台14甲線步道口僅需約 30 分鐘即可登頂，輕鬆坐擁奇萊連峰壯闊全景。",
+          en: "Taiwan’s most accessible Baiyue summit. Just a 30-minute walk from Highway 14A rewards trekkers with sweeping views of the Qilai Range."
+        },
+        itinerary: {
+          vi: [
+            { day: "Bình Minh", detail: "Đài 14A km 33.5 → Dạo bước trên lối gỗ giữa cỏ trúc → Đỉnh Thạch Môn Sơn (3.237m) ngắm mặt trời mọc sau dãy Kỳ Lai." }
+          ],
+          "zh-TW": [
+            { day: "清晨", detail: "台14甲線 33.5K 登山口 → 沿木棧石階漫步 30 分鐘 → 登頂石門山 (3,237m) 迎奇萊日出。" }
+          ],
+          en: [
+            { day: "Sunrise", detail: "Highway 14A 33.5K → 30-min wooden boardwalk ridge stroll → Mt. Shimen (3,237m) sunrise." }
+          ]
+        }
+      },
+      {
+        id: "taguan",
+        elevation: "3,222 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/f4/Mount_Bulaksang_viewed_from_Mount_Taguan.jpg",
+        region: { vi: "Cao Hùng · Nam Hoành", "zh-TW": "高雄・南橫三星", en: "Kaohsiung · South Cross" },
+        name: { vi: "Tháp Quan Sơn (Nam Hoành Tam Tinh)", "zh-TW": "塔關山・南橫三星", en: "Mt. Taguan (South Cross)" },
+        localName: "Three Stars of South Cross · 塔關山",
+        duration: { vi: "1 Ngày · 4.4 km", "zh-TW": "單日往返 · 4.4 km", en: "1 Day · 4.4 km" },
+        desc: {
+          vi: "Đỉnh cao nhất trong 'Nam Hoành Tam Tinh'. Đường mòn uốn lượn dưới tán rừng bách đỏ nghìn năm tuổi trước khi mở ra tầm nhìn sườn Bắc Quan Sơn.",
+          "zh-TW": "「南橫三星」最高峰。沿途穿梭於千年紅檜與鐵杉巨木林間，登頂後可近距離仰望南台首嶽關山的雄姿。",
+          en: "Highest of the 'Three Stars of Southern Cross-Island Highway'. The trail winds through millennial red cypress giants to dramatic views of Mt. Guanshan."
+        },
+        itinerary: {
+          vi: [
+            { day: "1 Ngày", detail: "Cổng Tháp Quan (2.570m) → Rừng cự mộc bách đỏ → Sống đá dốc → Đỉnh Tháp Quan (3.222m)." }
+          ],
+          "zh-TW": [
+            { day: "單日", detail: "塔關山登山口 (2,570m) → 千年紅檜巨木區 → 陡上稜線 → 登頂塔關山 (3,222m)。" }
+          ],
+          en: [
+            { day: "1 Day", detail: "Taguan Trailhead (2,570m) → Ancient red cypress grove → Steep ridge → Mt. Taguan (3,222m)." }
+          ]
+        }
+      },
+      {
+        id: "beidawu",
+        elevation: "3,092 m",
+        level: "moderate",
+        dots: 2,
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/f2/%E6%97%A5%E5%87%BA%E5%89%8D%E7%9A%84%E5%8C%97%E5%A4%A7%E6%AD%A6%E5%B1%B1.jpg",
+        region: { vi: "Bình Đông · Đài Đông", "zh-TW": "屏東・大武山自然保留區", en: "Pingtung · Southern Taiwan" },
+        name: { vi: "Bắc Đại Vũ Sơn", "zh-TW": "北大武山", en: "Beidawu Mountain" },
+        localName: "Sacred Kavulungan · 排灣族聖山",
+        duration: { vi: "2–3 Ngày · 23.6 km", "zh-TW": "2–3天 · 23.6 km", en: "2–3 Days · 23.6 km" },
+        desc: {
+          vi: "Ngọn núi thiêng của người Bài Loan và là đỉnh trên 3.000m duy nhất ở cực Nam Đài Loan. Nơi sở hữu biển mây Hỷ Đa Lợi ngoạn mục nhất đảo.",
+          "zh-TW": "台灣五嶽最南端的排灣族聖山，也是南台灣唯一超過三千公尺的高峰。喜多麗斷崖的夕陽雲海如夢似幻。",
+          en: "Sacred peak of the Paiwan people and southern Taiwan’s sole 3,000m+ summit — world-famous for the sunset sea of clouds at Xiduoli Cliff."
+        },
+        itinerary: {
+          vi: [
+            { day: "Ngày 1", detail: "Cổng Thái Vũ → Vách Hỷ Đa Lợi ngắm hoàng hôn → Sơn trang Cối Cốc (2.150m)." },
+            { day: "Ngày 2", detail: "Rừng cổ thụ Cối Cốc → Miếu Cao Sa → Đỉnh Bắc Đại Vũ (3.092m) → Hạ sơn." }
+          ],
+          "zh-TW": [
+            { day: "Day 1", detail: "泰武新登山口 → 喜多麗斷崖賞雲海夕陽 → 檜谷山莊 (2,150m)。" },
+            { day: "Day 2", detail: "神木群步道 → 高砂義勇軍紀念碑 → 登頂北大武山 (3,092m) → 返程。" }
+          ],
+          en: [
+            { day: "Day 1", detail: "Taiwu Trailhead → Sunset at Xiduoli Cliff → Kuaigu Cabin (2,150m)." },
+            { day: "Day 2", detail: "Cypress sanctuary → Takasago Shrine → Beidawu Summit (3,092m) → Descend." }
+          ]
+        }
+      },
+      {
+        id: "jialishan",
+        elevation: "2,220 m",
+        level: "easy",
+        dots: 1,
+        image: "https://upload.wikimedia.org/wikipedia/commons/1/13/Jia_Li_Shan.jpg",
+        region: { vi: "Nam Trang · Miêu Lật", "zh-TW": "苗栗・南庄小百岳", en: "Miaoli · Northern Central" },
+        name: { vi: "Gia Lý Sơn (Phú Sĩ Đài Loan)", "zh-TW": "加里山", en: "Mt. Jialishan" },
+        localName: "Taiwan's Mt. Fuji · 台灣富士山",
+        duration: { vi: "1 Ngày · 8.5 km", "zh-TW": "單日往返 · 8.5 km", en: "1 Day · 8.5 km" },
+        desc: {
+          vi: "Được ví như 'Núi Phú Sĩ của Đài Loan' nhờ dáng chóp nón thanh thoát, rợp bóng rừng tuyết tùng Nhật Bản thẳng tắp và đường ray gỗ khai thác cổ xưa.",
+          "zh-TW": "因山形酷似富士山而得名「台灣富士山」。沿途柳杉人工林筆直高聳，交織舊日林業台車鐵道與盤根錯節的山徑。",
+          en: "Affectionately nicknamed 'Taiwan’s Mt. Fuji'. The trail weaves through cathedral-like Japanese cedar groves and relics of historic logging railways."
+        },
+        itinerary: {
+          vi: [
+            { day: "1 Ngày", detail: "Lộc Trường → Suối Phong Mỹ → Đường ray cổ → Rừng tuyết tùng → Đỉnh Gia Lý Sơn (2.220m)." }
+          ],
+          "zh-TW": [
+            { day: "單日", detail: "鹿場登山口 → 風美溪 → 舊伐木鐵道 → 柳杉森林 → 攀繩登頂加里山 (2,220m)。" }
+          ],
+          en: [
+            { day: "1 Day", detail: "Luchang Trailhead → Fengmei Creek → Old railway → Cedar forest → Mt. Jialishan (2,220m)." }
+          ]
+        }
+      },
+      {
+        id: "qixing",
+        elevation: "1,120 m",
+        level: "easy",
+        dots: 1,
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/fc/%E9%99%BD%E6%98%8E%E5%B1%B1_%E4%B8%83%E6%98%9F%E5%B1%B1_Mt._Qixing%2C_Yangmingshan%2C_Taipei_-_panoramio.jpg",
+        region: { vi: "VQG Dương Minh Sơn · Đài Bắc", "zh-TW": "臺北・陽明山國家公園", en: "Taipei · Yangmingshan" },
+        name: { vi: "Thất Tinh Sơn (Đỉnh Núi Lửa Đài Bắc)", "zh-TW": "七星山主峰", en: "Mt. Qixing" },
+        localName: "Taipei's Highest Peak · 台北最高峰",
+        duration: { vi: "0.5 Ngày · 5.2 km", "zh-TW": "半日健行 · 5.2 km", en: "Half Day · 5.2 km" },
+        desc: {
+          vi: "Ngọn núi lửa ngủ yên cao nhất thành phố Đài Bắc. Bắt đầu từ hố lưu huỳnh bốc khói Tiểu Du Khanh, đi giữa biển cỏ lau bạc vào mùa thu.",
+          "zh-TW": "台北市第一高峰，座落於大屯火山群中心。自冒著硫磺煙霧的小油坑出發，秋季滿山銀白芒草隨風搖曳。",
+          en: "Taipei’s highest volcanic peak. Starting amidst steaming sulfur fumaroles at Xiaoyoukeng, the stone trail climbs through shimmering silvergrass slopes."
+        },
+        itinerary: {
+          vi: [
+            { day: "Nửa Ngày", detail: "Tiểu Du Khanh (805m) → Hố lưu huỳnh → Đỉnh Chính Thất Tinh (1.120m) → Đỉnh Đông → Hồ Mộng Huyễn." }
+          ],
+          "zh-TW": [
+            { day: "半日", detail: "小油坑登山口 → 硫磺噴氣孔 → 七星山主峰 (1,120m) → 東峰 → 夢幻湖。" }
+          ],
+          en: [
+            { day: "Half Day", detail: "Xiaoyoukeng (805m) → Sulfur vents → Mt. Qixing (1,120m) → East Peak → Menghuan Pond." }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================
+    // 3. STATE & RENDER FUNCTIONS
+    // =========================================================
+    let currentLang = "vi";
+    let currentFilter = "all";
+    let searchQuery = "";
+    let checkedItems = new Set();
+    let activeModalPeak = null;
+
+    function updateFilterCounts() {
+      const t = i18n[currentLang];
+      const countAll = peaksData.length;
+      const countEasy = peaksData.filter(p => p.level === "easy").length;
+      const countMod = peaksData.filter(p => p.level === "moderate").length;
+      const countHard = peaksData.filter(p => p.level === "hard").length;
+
+      document.getElementById("filterAllBtn").textContent = `${t.filter_all} (${countAll})`;
+      document.getElementById("filterEasyBtn").textContent = `${t.filter_easy} (${countEasy})`;
+      document.getElementById("filterModBtn").textContent = `${t.filter_moderate} (${countMod})`;
+      document.getElementById("filterHardBtn").textContent = `${t.filter_hard} (${countHard})`;
+    }
+
+    function renderPeaks() {
+      const grid = document.getElementById("peaksGrid");
+      const t = i18n[currentLang];
+      grid.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      let renderedCount = 0;
+
+      peaksData.forEach((peak, idx) => {
+        if (currentFilter !== "all" && peak.level !== currentFilter) return;
+
+        if (q) {
+          const haystack = [
+            peak.name.vi, peak.name["zh-TW"], peak.name.en,
+            peak.region.vi, peak.region["zh-TW"], peak.region.en,
+            peak.localName, peak.elevation
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return;
+        }
+
+        renderedCount++;
+        const rankStr = String(idx + 1).padStart(2, "0");
+        const diffClass = peak.level === "easy" ? "diff-easy" : peak.level === "moderate" ? "diff-moderate" : "diff-hard";
+        const dotsHTML = [1, 2, 3].map(n => `<span class="${n <= peak.dots ? "on" : ""}"></span>`).join("");
+
+        const card = document.createElement("article");
+        card.className = "peak-card reveal visible";
+        card.innerHTML = `
+          <div class="peak-media">
+            <img src="${peak.image}" alt="${peak.name[currentLang]}" loading="lazy" decoding="async"
+                 onerror="this.style.display='none'">
+            <span class="peak-rank-badge">#${rankStr}</span>
+            <span class="peak-elevation-badge">${peak.elevation}</span>
+            <span class="peak-region-tag">${peak.region[currentLang]}</span>
+          </div>
+          <div class="peak-body">
+            <h3 class="peak-name">${peak.name[currentLang]}</h3>
+            <div class="peak-local">${peak.localName}</div>
+            <p class="peak-desc">${peak.desc[currentLang]}</p>
+            <div class="peak-meta">
+              <span class="difficulty-pill ${diffClass}">
+                <span class="diff-dots">${dotsHTML}</span>
+                ${t.diff_labels[peak.level]}
+              </span>
+              <span class="peak-duration">${peak.duration[currentLang]}</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => openPeakModal(peak));
+        grid.appendChild(card);
+      });
+
+      if (renderedCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.no_results;
+        grid.appendChild(empty);
+      }
+    }
+
+    function renderChecklist() {
+      const list = document.getElementById("checklistItems");
+      const items = i18n[currentLang].checklist_items;
+      list.innerHTML = "";
+
+      items.forEach((label, index) => {
+        const li = document.createElement("li");
+        const isChecked = checkedItems.has(index);
+        li.className = `check-item ${isChecked ? "checked" : ""}`;
+        li.innerHTML = `
+          <span class="check-box">
+            ${isChecked ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#141a17" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>' : ""}
+          </span>
+          <span class="check-label">${label}</span>
+        `;
+        li.addEventListener("click", () => {
+          if (checkedItems.has(index)) checkedItems.delete(index);
+          else checkedItems.add(index);
+          renderChecklist();
+        });
+        list.appendChild(li);
+      });
+
+      document.getElementById("checklistCount").textContent = `${checkedItems.size} / ${items.length}`;
+    }
+
+    function renderSelectOptions() {
+      const routeSelect = document.getElementById("routeSelect");
+      const prevRoute = routeSelect.value;
+      routeSelect.innerHTML = peaksData.map((p, i) =>
+        `<option value="${p.id}">${String(i + 1).padStart(2, "0")}. ${p.name[currentLang]} (${p.elevation})</option>`
+      ).join("");
+      if (prevRoute) routeSelect.value = prevRoute;
+
+      const expSelect = document.getElementById("expSelect");
+      const prevExp = expSelect.selectedIndex >= 0 ? expSelect.selectedIndex : 0;
+      expSelect.innerHTML = i18n[currentLang].exp_options.map((opt, i) => `<option value="${i}">${opt}</option>`).join("");
+      expSelect.selectedIndex = prevExp;
+
+      const seasonSelect = document.getElementById("seasonSelect");
+      const prevSeason = seasonSelect.selectedIndex >= 0 ? seasonSelect.selectedIndex : 0;
+      seasonSelect.innerHTML = i18n[currentLang].season_options.map((opt, i) => `<option value="${i}">${opt}</option>`).join("");
+      seasonSelect.selectedIndex = prevSeason;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const t = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      updateFilterCounts();
+      renderPeaks();
+      renderChecklist();
+      renderSelectOptions();
+
+      if (activeModalPeak) openPeakModal(activeModalPeak);
+    }
+
+    // =========================================================
+    // 4. MODAL LOGIC
+    // =========================================================
+    function openPeakModal(peak) {
+      activeModalPeak = peak;
+      const t = i18n[currentLang];
+      document.getElementById("modalImg").src = peak.image;
+      document.getElementById("modalRegion").textContent = peak.region[currentLang];
+      document.getElementById("modalName").textContent = peak.name[currentLang];
+      document.getElementById("modalLocal").textContent = peak.localName;
+      document.getElementById("modalElev").textContent = peak.elevation;
+      document.getElementById("modalDiff").textContent = t.diff_labels[peak.level];
+      document.getElementById("modalTime").textContent = peak.duration[currentLang];
+      document.getElementById("modalDesc").textContent = peak.desc[currentLang];
+
+      const modal = document.getElementById("peakModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closePeakModal() {
+      activeModalPeak = null;
+      const modal = document.getElementById("peakModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closePeakModal);
+    document.getElementById("peakModal").addEventListener("click", (e) => {
+      if (e.target.id === "peakModal") closePeakModal();
+    });
+
+    document.getElementById("modalSelectRoute").addEventListener("click", () => {
+      if (activeModalPeak) {
+        document.getElementById("routeSelect").value = activeModalPeak.id;
+      }
+      closePeakModal();
+      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // =========================================================
+    // 5. FORM SUBMISSION & SAMPLE ITINERARY PREVIEW
+    // =========================================================
+    const form = document.getElementById("itineraryForm");
+    const resultBox = document.getElementById("itineraryResult");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const routeId = document.getElementById("routeSelect").value;
+      const peak = peaksData.find(p => p.id === routeId) || peaksData[0];
+
+      document.getElementById("resTitle").textContent = `${peak.name[currentLang]} · ${peak.elevation}`;
+      document.getElementById("resSubtitle").textContent = i18n[currentLang].res_intro(name, email);
+
+      const timeline = document.getElementById("resTimeline");
+      timeline.innerHTML = peak.itinerary[currentLang].map(step => `
+        <div class="timeline-step">
+          <strong>${step.day}</strong>
+          <p>${step.detail}</p>
+        </div>
+      `).join("");
+
+      form.style.display = "none";
+      resultBox.classList.add("visible");
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      resultBox.classList.remove("visible");
+      form.style.display = "block";
+    });
+
+    // =========================================================
+    // 6. SMOOTH SCROLLING, PARALLAX & INTERSECTION OBSERVER
+    // =========================================================
+    const navbar = document.getElementById("navbar");
+    const heroBg = document.getElementById("heroBg");
+    const scrollProgress = document.getElementById("scrollProgress");
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (y / docHeight) * 100 : 0;
+
+      scrollProgress.style.width = `${progress}%`;
+      navbar.classList.toggle("scrolled", y > 60);
+
+      if (y < window.innerHeight * 1.2) {
+        heroBg.style.transform = `scale(1.06) translate3d(0, ${y * 0.16}px, 0)`;
+      }
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Language, Filter & Search Listeners
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPeaks();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPeaks();
+    });
+
+    // Initialize
+    applyLanguage("vi");
+  </script>
+</body>
+</html>
